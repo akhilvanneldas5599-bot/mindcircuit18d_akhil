@@ -142,7 +142,7 @@ footer {
 </section>
 
 <footer>
-    <h3>AKHILENDRA DEVOPS</h3>
+    <h3>AKHILENDRA</h3>
     <p>Continuous Integration | Continuous Delivery</p>
     <p>© 2026 Akhilendra DevOps</p>
 </footer>
