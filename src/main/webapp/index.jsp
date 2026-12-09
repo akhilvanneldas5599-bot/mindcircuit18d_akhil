@@ -2,148 +2,155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mindcircuit - DevOps + AiOps</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanneldas Akhilendra</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #050816, #10264a, #160d35);
-            color: white;
-            min-height: 100vh;
-        }
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at bottom, #ff4500 0%, #8b0000 35%,
+        #250000 70%, #050000 100%);
+    font-family: Arial, sans-serif;
+}
 
-        header {
-            padding: 25px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+/* Fire background */
+.fire {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 80%, #ff6a00 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, #ff2200 0%, transparent 30%),
+        radial-gradient(circle at 50% 100%, #ffae00 0%, transparent 35%);
+    filter: blur(35px);
+    animation: fireMove 3s infinite alternate;
+}
 
-        .logo {
-            font-size: 28px;
-            font-weight: bold;
-            color: #00d9ff;
-            letter-spacing: 2px;
-        }
+@keyframes fireMove {
+    from {
+        transform: scale(1);
+        filter: blur(35px);
+    }
+    to {
+        transform: scale(1.15);
+        filter: blur(50px);
+    }
+}
 
-        .hero {
-            text-align: center;
-            padding: 90px 20px;
-        }
+/* Main content */
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px;
+}
 
-        .hero h1 {
-            font-size: 55px;
-            color: #00d9ff;
-            text-shadow: 0 0 20px #00aaff;
-        }
+h1 {
+    font-size: clamp(35px, 7vw, 85px);
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff5cc;
+    letter-spacing: 5px;
 
-        .hero h2 {
-            font-size: 35px;
-            margin: 20px;
-        }
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ffae00,
+        0 0 40px #ff4500,
+        0 0 80px #ff0000;
 
-        .hero p {
-            font-size: 19px;
-            color: #c5d7f5;
-            margin: 20px;
-        }
+    animation: glow 2s infinite alternate;
+}
 
-        .cards {
-            display: flex;
-            justify-content: center;
-            gap: 35px;
-            flex-wrap: wrap;
-            padding: 30px;
-        }
+@keyframes glow {
+    from {
+        text-shadow:
+            0 0 10px #fff,
+            0 0 25px #ffae00,
+            0 0 50px #ff4500;
+    }
+    to {
+        text-shadow:
+            0 0 20px #fff,
+            0 0 40px #ffcc00,
+            0 0 80px #ff2200,
+            0 0 120px #ff0000;
+    }
+}
 
-        .card {
-            background: rgba(255,255,255,0.08);
-            border: 1px solid #00cfff;
-            border-radius: 18px;
-            padding: 40px;
-            width: 280px;
-            text-align: center;
-            box-shadow: 0 0 20px rgba(0,200,255,0.2);
-        }
+.subtitle {
+    color: #ffd580;
+    font-size: 20px;
+    letter-spacing: 8px;
+    margin-top: 25px;
+}
 
-        .card .symbol {
-            font-size: 55px;
-            margin-bottom: 20px;
-        }
+.line {
+    width: 180px;
+    height: 4px;
+    margin: 25px auto;
+    background: linear-gradient(90deg, transparent, #ffcc00, #ff3300, transparent);
+    box-shadow: 0 0 15px #ff6600;
+}
 
-        .card h2 {
-            color: #00d9ff;
-            margin-bottom: 15px;
-        }
+/* Floating fire particles */
+.particle {
+    position: absolute;
+    bottom: -20px;
+    width: 7px;
+    height: 7px;
+    background: #ffcc00;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #ff4500;
+    animation: rise 5s linear infinite;
+}
 
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #aabbd6;
-        }
-
-        @media(max-width:600px) {
-            .hero h1 {
-                font-size: 38px;
-            }
-            .hero h2 {
-                font-size: 25px;
-            }
-        }
-    </style>
+@keyframes rise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(0);
+        opacity: 0;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">Mindcircuit</div>
-        <div>DevOps + AiOps</div>
-    </header>
+<div class="fire"></div>
 
-    <section class="hero">
-        <h1>Mindcircuit</h1>
-        <h2>DevOps + AiOps</h2>
+<div class="container">
+    <h1>Vanneldas<br>Akhilendra</h1>
+    <div class="line"></div>
+    <div class="subtitle">BURNING WITH PASSION</div>
+</div>
 
-        <p>Automate. Innovate. Accelerate.</p>
+<script>
+for (let i = 0; i < 60; i++) {
+    let particle = document.createElement("div");
+    particle.className = "particle";
 
-        <p>
-            Transforming IT Operations with DevOps
-            and Artificial Intelligence.
-        </p>
-    </section>
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = (3 + Math.random() * 5) + "s";
+    particle.style.animationDelay = Math.random() * 5 + "s";
+    particle.style.opacity = Math.random();
 
-    <section class="cards">
-
-        <div class="card">
-            <div class="symbol">∞</div>
-            <h2>DevOps</h2>
-            <p>Continuous Integration</p>
-            <p>Continuous Deployment</p>
-            <p>Infrastructure Automation</p>
-        </div>
-
-        <div class="card">
-            <div class="symbol">🤖</div>
-            <h2>AiOps</h2>
-            <p>Artificial Intelligence</p>
-            <p>Intelligent Monitoring</p>
-            <p>Smart Automation</p>
-        </div>
-
-    </section>
-
-    <footer>
-        <p>© 2026 Mindcircuit | DevOps + AiOps</p>
-        <p>The Future of Smart Automation</p>
-    </footer>
+    document.body.appendChild(particle);
+}
+</script>
 
 </body>
 </html>
