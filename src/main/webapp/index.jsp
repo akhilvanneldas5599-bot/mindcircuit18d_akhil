@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mindcircuit | DevOps + AiOps</title>
+    <title>Mindcircuit - DevOps + AiOps</title>
 
     <style>
         * {
@@ -15,95 +15,87 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #050816, #101d3b, #160b30);
+            background: linear-gradient(135deg, #050816, #10264a, #160d35);
             color: white;
             min-height: 100vh;
+        }
+
+        header {
+            padding: 25px 8%;
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00d9ff;
+            letter-spacing: 2px;
+        }
+
+        .hero {
             text-align: center;
+            padding: 90px 20px;
         }
 
-        .container {
-            width: 90%;
-            max-width: 1000px;
-            padding: 60px 20px;
-            border: 1px solid #00e5ff;
-            border-radius: 20px;
-            box-shadow: 0 0 30px #00e5ff55;
-            background: rgba(10, 20, 45, 0.85);
-        }
-
-        h1 {
+        .hero h1 {
             font-size: 55px;
-            color: #00e5ff;
-            text-shadow: 0 0 20px #00e5ff;
-            margin-bottom: 15px;
+            color: #00d9ff;
+            text-shadow: 0 0 20px #00aaff;
         }
 
-        .subtitle {
-            font-size: 24px;
-            color: #ffffff;
-            margin-bottom: 40px;
+        .hero h2 {
+            font-size: 35px;
+            margin: 20px;
         }
 
-        .logo-container {
+        .hero p {
+            font-size: 19px;
+            color: #c5d7f5;
+            margin: 20px;
+        }
+
+        .cards {
             display: flex;
             justify-content: center;
             gap: 35px;
             flex-wrap: wrap;
-            margin: 40px 0;
+            padding: 30px;
         }
 
-        .logo {
-            width: 260px;
-            padding: 30px 15px;
-            border: 2px solid #00e5ff;
-            border-radius: 15px;
-            background: #111c35;
-            box-shadow: 0 0 20px #00e5ff55;
-            transition: 0.3s;
+        .card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid #00cfff;
+            border-radius: 18px;
+            padding: 40px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,200,255,0.2);
         }
 
-        .logo:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 0 35px #00e5ff;
-        }
-
-        .logo-icon {
+        .card .symbol {
             font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            color: #00d9ff;
             margin-bottom: 15px;
         }
 
-        .logo h2 {
-            font-size: 27px;
-            color: #00e5ff;
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #aabbd6;
         }
 
-        .logo p {
-            margin-top: 10px;
-            color: #cccccc;
-        }
-
-        .description {
-            font-size: 18px;
-            line-height: 1.7;
-            margin: 30px auto;
-            max-width: 750px;
-        }
-
-        .footer {
-            margin-top: 40px;
-            color: #00e5ff;
-            letter-spacing: 2px;
-        }
-
-        @media(max-width: 600px) {
-            h1 {
+        @media(max-width:600px) {
+            .hero h1 {
                 font-size: 38px;
             }
-            .subtitle {
-                font-size: 19px;
+            .hero h2 {
+                font-size: 25px;
             }
         }
     </style>
@@ -111,44 +103,47 @@
 
 <body>
 
-    <div class="container">
+    <header>
+        <div class="logo">Mindcircuit</div>
+        <div>DevOps + AiOps</div>
+    </header>
 
+    <section class="hero">
         <h1>Mindcircuit</h1>
+        <h2>DevOps + AiOps</h2>
 
-        <p class="subtitle">
-            Innovation Through DevOps + AiOps
+        <p>Automate. Innovate. Accelerate.</p>
+
+        <p>
+            Transforming IT Operations with DevOps
+            and Artificial Intelligence.
         </p>
+    </section>
 
-        <div class="logo-container">
+    <section class="cards">
 
-            <div class="logo">
-                <div class="logo-icon">♾️</div>
-                <h2>DevOps</h2>
-                <p>Development & Operations</p>
-            </div>
-
-            <div class="logo">
-                <div class="logo-icon">🤖</div>
-                <h2>AiOps</h2>
-                <p>Artificial Intelligence for IT Operations</p>
-            </div>
-
+        <div class="card">
+            <div class="symbol">∞</div>
+            <h2>DevOps</h2>
+            <p>Continuous Integration</p>
+            <p>Continuous Deployment</p>
+            <p>Infrastructure Automation</p>
         </div>
 
-        <p class="description">
-            Welcome to Mindcircuit!
-            <br><br>
-            Empowering businesses with modern DevOps
-            automation, Artificial Intelligence, continuous
-            integration, continuous delivery, and intelligent
-            IT operations.
-        </p>
-
-        <div class="footer">
-            MINDCIRCUIT | DEVOPS + AIOPS
+        <div class="card">
+            <div class="symbol">🤖</div>
+            <h2>AiOps</h2>
+            <p>Artificial Intelligence</p>
+            <p>Intelligent Monitoring</p>
+            <p>Smart Automation</p>
         </div>
 
-    </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Mindcircuit | DevOps + AiOps</p>
+        <p>The Future of Smart Automation</p>
+    </footer>
 
 </body>
 </html>
