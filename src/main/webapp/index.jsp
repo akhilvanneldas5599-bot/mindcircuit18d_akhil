@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vanneldas Akhilendra</title>
+<title>Saive Rakshitha</title>
 
 <style>
 * {
@@ -15,114 +15,83 @@
 
 body {
     height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(
+        180deg,
+        #020617,
+        #102a43,
+        #1e3a5f
+    );
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at bottom, #ff4500 0%, #8b0000 35%,
-        #250000 70%, #050000 100%);
     font-family: Arial, sans-serif;
 }
 
-/* Fire background */
-.fire {
+/* Rain background */
+.rain {
     position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 20% 80%, #ff6a00 0%, transparent 25%),
-        radial-gradient(circle at 80% 70%, #ff2200 0%, transparent 30%),
-        radial-gradient(circle at 50% 100%, #ffae00 0%, transparent 35%);
-    filter: blur(35px);
-    animation: fireMove 3s infinite alternate;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
 }
 
-@keyframes fireMove {
-    from {
-        transform: scale(1);
-        filter: blur(35px);
-    }
+.drop {
+    position: absolute;
+    top: -20px;
+    width: 2px;
+    height: 20px;
+    background: linear-gradient(
+        transparent,
+        #9be7ff
+    );
+    animation: rainfall linear infinite;
+}
+
+@keyframes rainfall {
     to {
-        transform: scale(1.15);
-        filter: blur(50px);
+        transform: translateY(110vh);
     }
 }
 
-/* Main content */
-.container {
+/* Glowing content */
+.content {
     position: relative;
-    z-index: 2;
     text-align: center;
+    z-index: 2;
     padding: 40px;
+    border: 2px solid rgba(135, 206, 250, 0.5);
+    border-radius: 25px;
+    background: rgba(0, 15, 35, 0.45);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 35px #00bfff;
 }
 
 h1 {
-    font-size: clamp(35px, 7vw, 85px);
-    font-weight: bold;
-    text-transform: uppercase;
-    color: #fff5cc;
-    letter-spacing: 5px;
-
+    font-size: clamp(35px, 7vw, 75px);
+    color: #ffffff;
     text-shadow:
-        0 0 10px #fff,
-        0 0 20px #ffae00,
-        0 0 40px #ff4500,
-        0 0 80px #ff0000;
-
+        0 0 10px #00bfff,
+        0 0 25px #00bfff,
+        0 0 50px #0077ff;
     animation: glow 2s infinite alternate;
+}
+
+p {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #bdefff;
+    letter-spacing: 3px;
 }
 
 @keyframes glow {
     from {
-        text-shadow:
-            0 0 10px #fff,
-            0 0 25px #ffae00,
-            0 0 50px #ff4500;
+        text-shadow: 0 0 10px #00bfff;
     }
     to {
         text-shadow:
-            0 0 20px #fff,
-            0 0 40px #ffcc00,
-            0 0 80px #ff2200,
-            0 0 120px #ff0000;
-    }
-}
-
-.subtitle {
-    color: #ffd580;
-    font-size: 20px;
-    letter-spacing: 8px;
-    margin-top: 25px;
-}
-
-.line {
-    width: 180px;
-    height: 4px;
-    margin: 25px auto;
-    background: linear-gradient(90deg, transparent, #ffcc00, #ff3300, transparent);
-    box-shadow: 0 0 15px #ff6600;
-}
-
-/* Floating fire particles */
-.particle {
-    position: absolute;
-    bottom: -20px;
-    width: 7px;
-    height: 7px;
-    background: #ffcc00;
-    border-radius: 50%;
-    box-shadow: 0 0 15px #ff4500;
-    animation: rise 5s linear infinite;
-}
-
-@keyframes rise {
-    0% {
-        transform: translateY(0) scale(1);
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(-110vh) scale(0);
-        opacity: 0;
+            0 0 25px #00bfff,
+            0 0 50px #008cff;
     }
 }
 </style>
@@ -130,25 +99,28 @@ h1 {
 
 <body>
 
-<div class="fire"></div>
+<div class="rain" id="rain"></div>
 
-<div class="container">
-    <h1>Vanneldas<br>Akhilendra</h1>
-    <div class="line"></div>
-    <div class="subtitle">BURNING WITH PASSION</div>
+<div class="content">
+    <h1>Saive Rakshitha</h1>
+    <p>✨ A Beautiful Rainy World ✨</p>
 </div>
 
 <script>
-for (let i = 0; i < 60; i++) {
-    let particle = document.createElement("div");
-    particle.className = "particle";
+const rain = document.getElementById("rain");
 
-    particle.style.left = Math.random() * 100 + "%";
-    particle.style.animationDuration = (3 + Math.random() * 5) + "s";
-    particle.style.animationDelay = Math.random() * 5 + "s";
-    particle.style.opacity = Math.random();
+for (let i = 0; i < 150; i++) {
+    const drop = document.createElement("div");
+    drop.className = "drop";
 
-    document.body.appendChild(particle);
+    drop.style.left = Math.random() * 100 + "%";
+    drop.style.animationDuration =
+        (0.5 + Math.random() * 1.5) + "s";
+
+    drop.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    rain.appendChild(drop);
 }
 </script>
 
