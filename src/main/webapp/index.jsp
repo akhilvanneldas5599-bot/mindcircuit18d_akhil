@@ -4,55 +4,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevOps</title>
+    <title>Netflix - Home</title>
 
     <style>
-        body {
+        * {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #101b35;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #141414;
             color: white;
-            text-align: center;
+            font-family: Arial, sans-serif;
         }
 
         header {
-            padding: 25px;
-            background: #172b4d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: #080808;
         }
 
         .logo {
-            font-size: 55px;
-            color: #55d6ff;
+            color: #e50914;
+            font-size: 35px;
+            font-weight: bold;
         }
 
-        h1 {
-            color: #55d6ff;
-            font-size: 38px;
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
         }
 
-        .container {
-            padding: 50px 20px;
+        .signin {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
         }
 
-        .technologies {
-            margin-top: 35px;
+        .banner {
+            height: 450px;
+            padding: 120px 50px;
+            background:
+              linear-gradient(to right, #000, transparent),
+              url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600')
+              center/cover;
+        }
+
+        .banner h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .banner p {
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .play {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: white;
+            color: black;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .section {
+            padding: 25px 50px;
+        }
+
+        .movies {
             display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
             gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
         }
 
-        .tech {
-            background: #263f68;
-            padding: 20px;
-            border-radius: 10px;
-            min-width: 110px;
+        .movie {
+            width: 180px;
+            height: 250px;
+            background: #333;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .movie:hover {
+            transform: scale(1.08);
+        }
+
+        .movie img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         footer {
-            background: #172b4d;
-            padding: 20px;
-            margin-top: 50px;
+            text-align: center;
+            padding: 30px;
+            color: #888;
         }
     </style>
 </head>
@@ -60,38 +118,73 @@
 <body>
 
 <header>
-    <div class="logo">⚙️ ☁️</div>
-    <h2>AKHILENDRA DEVOPS</h2>
-    <p>Automate | Build | Deploy | Monitor</p>
+    <div class="logo">NETFLIX</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">TV Shows</a>
+        <a href="#">Movies</a>
+        <a href="#">My List</a>
+    </nav>
+
+    <button class="signin">Sign In</button>
 </header>
 
-<div class="container">
-
-    <h1>Welcome to Akhilendra DevOps</h1>
-
-    <h2>Learn and Explore DevOps Technologies</h2>
-
+<section class="banner">
+    <h1>Unlimited Movies</h1>
     <p>
-        Building scalable applications using modern
-        DevOps tools and cloud technologies.
+        Watch your favorite movies, TV shows and
+        exciting entertainment all in one place.
     </p>
+    <button class="play">▶ Play Now</button>
+</section>
 
-    <div class="technologies">
-        <div class="tech">Git</div>
-        <div class="tech">Jenkins</div>
-        <div class="tech">Docker</div>
-        <div class="tech">Kubernetes</div>
-        <div class="tech">AWS</div>
-        <div class="tech">Linux</div>
-        <div class="tech">Apache Tomcat</div>
-        <div class="tech">Maven</div>
+<section class="section">
+    <h2>Trending Now</h2>
+
+    <div class="movies">
+        <div class="movie">
+            <img src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg">
+        </div>
+
+        <div class="movie">
+            <img src="https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg">
+        </div>
+
+        <div class="movie">
+            <img src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg">
+        </div>
+
+        <div class="movie">
+            <img src="https://image.tmdb.org/t/p/w500/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg">
+        </div>
     </div>
+</section>
 
-</div>
+<section class="section">
+    <h2>Popular on Netflix</h2>
+
+    <div class="movies">
+        <div class="movie">
+            <img src="https://image.tmdb.org/t/p/w500/7WUHnWGx5OO145IRxPDUkQSh4C7.jpg">
+        </div>
+
+        <div class="movie">
+            <img src="https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg">
+        </div>
+
+        <div class="movie">
+            <img src="https://image.tmdb.org/t/p/w500/2CAL2433ZeIihfX1Hb2139CX0pW.jpg">
+        </div>
+
+        <div class="movie">
+            <img src="https://image.tmdb.org/t/p/w500/9O7gLzmreU0nGkIB6K3BsJbzvNv.jpg">
+        </div>
+    </div>
+</section>
 
 <footer>
-    <p>© 2026 DevOps</p>
-    <p>Powered by Apache Tomcat</p>
+    <p>© 2026 Netflix Sample Website | HTML & CSS Demo</p>
 </footer>
 
 </body>
