@@ -2,151 +2,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spidey World</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apache Tomcat</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
-    color: white;
-    overflow: hidden;
-    background: linear-gradient(135deg, #080b25, #a50018, #061c54);
-    background-size: 300% 300%;
-    animation: bg 9s ease infinite;
-}
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            color: white;
 
-@keyframes bg {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
+            background:
+                radial-gradient(circle at top left, #164e83, transparent 40%),
+                radial-gradient(circle at bottom right, #6a1b9a, transparent 40%),
+                linear-gradient(135deg, #020617, #0f172a, #172554);
+        }
 
-.web {
-    position: absolute;
-    inset: 0;
-    opacity: 0.25;
-    background-image:
-    repeating-radial-gradient(circle at center,
-    transparent 0 45px,
-    white 46px 47px,
-    transparent 48px 85px),
-    repeating-linear-gradient(30deg,
-    transparent 0 70px,
-    white 71px 72px);
-    pointer-events: none;
-}
+        .background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.04) 1px,
+                transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px,
+                transparent 1px);
+            background-size: 45px 45px;
+            animation: move 15s linear infinite;
+        }
 
-.container {
-    position: relative;
-    z-index: 2;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
-}
+        @keyframes move {
+            from { transform: translateY(0); }
+            to { transform: translateY(45px); }
+        }
 
-.spider {
-    font-size: 90px;
-    animation: float 3s ease-in-out infinite;
-    filter: drop-shadow(0 0 20px red);
-}
+        .container {
+            position: relative;
+            text-align: center;
+            padding: 65px 80px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 0 50px rgba(0,150,255,0.25);
+        }
 
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
-}
+        h1 {
+            font-size: 65px;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-shadow: 0 0 15px #00bfff,
+                         0 0 35px #007bff;
+            animation: glow 2s infinite alternate;
+        }
 
-h1 {
-    font-size: clamp(45px, 9vw, 100px);
-    font-weight: 900;
-    letter-spacing: 8px;
-    color: #fff;
-    text-shadow: 0 0 10px red,
-                 0 0 25px red,
-                 0 0 50px #ff002f;
-}
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00bfff; }
+            to { text-shadow: 0 0 30px #00bfff,
+                                0 0 50px #007bff; }
+        }
 
-h2 {
-    color: #63caff;
-    letter-spacing: 5px;
-    margin: 20px 0;
-    text-shadow: 0 0 15px blue;
-}
+        .line {
+            width: 180px;
+            height: 4px;
+            background: linear-gradient(90deg, #00d4ff, #a855f7);
+            margin: 25px auto;
+            border-radius: 10px;
+        }
 
-p {
-    font-size: 18px;
-    max-width: 650px;
-    line-height: 1.7;
-    color: #eee;
-}
+        .status {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #4ade80;
+            letter-spacing: 2px;
+        }
 
-button {
-    margin-top: 35px;
-    padding: 16px 40px;
-    background: linear-gradient(90deg, #e60026, #0756d8);
-    color: white;
-    border: 2px solid white;
-    border-radius: 35px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 0 25px red;
-    transition: 0.3s;
-}
+        .dot {
+            display: inline-block;
+            height: 10px;
+            width: 10px;
+            background: #4ade80;
+            border-radius: 50%;
+            margin-right: 10px;
+            box-shadow: 0 0 12px #4ade80;
+        }
 
-button:hover {
-    transform: scale(1.12);
-    box-shadow: 0 0 35px #00aaff;
-}
-
-footer {
-    position: absolute;
-    bottom: 20px;
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: #ddd;
-}
-</style>
+    </style>
 </head>
 
 <body>
 
-<div class="web"></div>
+    <div class="background"></div>
 
-<div class="container">
+    <div class="container">
+        <h1>Apache Tomcat</h1>
 
-    <div class="spider">🕷️</div>
+        <div class="line"></div>
 
-    <h1>SPIDEY</h1>
-
-    <h2>YOUR FRIENDLY NEIGHBORHOOD HERO</h2>
-
-    <p>
-        Welcome to the amazing world of Spidey!
-        Swing through the city, explore new adventures,
-        and discover the power of a true superhero.
-    </p>
-
-    <button onclick="alert('With great power comes great responsibility!')">
-        ENTER SPIDEY WORLD
-    </button>
-
-    <footer>
-        POWERED BY COURAGE • BUILT FOR HEROES
-    </footer>
-
-</div>
+        <div class="status">
+            <span class="dot"></span>
+            Server Running
+        </div>
+    </div>
 
 </body>
 </html>
