@@ -1,101 +1,158 @@
 
+
+   
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Akhilendra-Devops</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotstar - Home</title>
 
     <style>
-        body {
+        * {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg,
-                        #07111f, #142c4c);
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #071426;
             color: white;
-            text-align: center;
+            font-family: Arial, sans-serif;
         }
 
-        header {
-            background: #0b1728;
-            padding: 25px;
-            color: #00c8ff;
-            font-size: 30px;
-            font-weight: bold;
-        }
-
-        .container {
-            padding: 60px 20px;
-        }
-
-        h1 {
-            font-size: 40px;
-            color: #00c8ff;
+        nav {
+            background: #080f1c;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .logo {
-            width: 160px;
-            height: 160px;
-            margin: 30px auto;
-        }
-
-        .hand {
-            font-size: 85px;
-        }
-
-        .devops-symbol {
-            font-size: 55px;
-            color: #ff8c00;
+            color: #00bfff;
+            font-size: 28px;
             font-weight: bold;
         }
 
-        .skills {
-            margin-top: 30px;
-            color: #b8d9ff;
-            font-size: 20px;
-            line-height: 2;
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .banner {
+            height: 350px;
+            padding: 80px 50px;
+            background: linear-gradient(
+                90deg, #071426, #163b68, #071426
+            );
+        }
+
+        .banner h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .movies {
+            padding: 30px;
+        }
+
+        .movie-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .movie {
+            width: 180px;
+            height: 240px;
+            background: #173b61;
+            border-radius: 10px;
+            display: flex;
+            align-items: end;
+            padding: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .movie:hover {
+            transform: scale(1.05);
         }
 
         footer {
-            background: #0b1728;
-            padding: 20px;
+            text-align: center;
+            padding: 25px;
+            background: #080f1c;
             margin-top: 40px;
-            color: #aaa;
         }
     </style>
 </head>
 
 <body>
 
-<header>
-    AKHILENDRA-DEVOPS
-</header>
+    <nav>
+        <div class="logo">Disney+ Hotstar</div>
 
-<div class="container">
+        <div>
+            <a href="#">Home</a>
+            <a href="#">Movies</a>
+            <a href="#">TV Shows</a>
+            <a href="#">Sports</a>
+        </div>
 
-    <h1>Welcome to My DevOps World</h1>
+        <button>Login</button>
+    </nav>
 
-    <p>Automate Everything | Build | Deploy | Monitor</p>
+    <section class="banner">
+        <h1>Welcome to Hotstar</h1>
+        <p>Watch Movies, TV Shows, Sports and Entertainment.</p>
+        <button onclick="alert('Enjoy your streaming experience!')">
+            Watch Now
+        </button>
+    </section>
 
-    <div class="logo">
-        <div class="devops-symbol">∞</div>
-        <div class="hand">🖐️</div>
-    </div>
+    <section class="movies">
+        <h2>Popular Movies</h2>
 
-    <h2>Akhilendra DevOps Engineer</h2>
+        <div class="movie-container">
+            <div class="movie">Action Movies</div>
+            <div class="movie">Adventure</div>
+            <div class="movie">Comedy Shows</div>
+            <div class="movie">Thriller</div>
+            <div class="movie">Drama</div>
+        </div>
+    </section>
 
-    <div class="skills">
-        Jenkins | Docker | Kubernetes<br>
-        AWS | Linux | Git | Maven | Tomcat
-    </div>
+    <section class="movies">
+        <h2>Popular Sports</h2>
 
-</div>
+        <div class="movie-container">
+            <div class="movie">Cricket</div>
+            <div class="movie">Football</div>
+            <div class="movie">Tennis</div>
+            <div class="movie">Live Sports</div>
+        </div>
+    </section>
 
-<footer>
-    © 2026 Akhilendra-Devops | All Rights Reserved
-</footer>
+    <footer>
+        <p>© 2026 Hotstar Demo Website | HTML & CSS Project</p>
+    </footer>
 
 </body>
 </html>
