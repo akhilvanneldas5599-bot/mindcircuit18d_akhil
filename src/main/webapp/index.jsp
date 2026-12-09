@@ -2,126 +2,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vanneldas Akhilendra</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindcircuit | DevOps + AIOps</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            font-family: Arial, sans-serif;
-            background:
-                radial-gradient(circle at bottom,
-                #ff4500 0%, #8b0000 35%,
-                #200000 70%, #000000 100%);
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #080d1b;
+    color: white;
+}
 
-        .fire {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background:
-                radial-gradient(ellipse at bottom,
-                rgba(255, 80, 0, 0.6),
-                transparent 65%);
-            animation: flames 3s infinite alternate;
-        }
+header {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #101a30;
+    border-bottom: 1px solid #243a5c;
+}
 
-        @keyframes flames {
-            from {
-                transform: scale(1);
-                opacity: 0.7;
-            }
-            to {
-                transform: scale(1.15);
-                opacity: 1;
-            }
-        }
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #00e5ff;
+    letter-spacing: 2px;
+}
 
-        .container {
-            position: relative;
-            text-align: center;
-            z-index: 2;
-            padding: 30px;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
 
-        h1 {
-            color: #fff;
-            font-size: clamp(35px, 7vw, 85px);
-            font-weight: bold;
-            letter-spacing: 5px;
-            text-transform: uppercase;
+nav a:hover {
+    color: #00e5ff;
+}
 
-            text-shadow:
-                0 0 10px #ff4500,
-                0 0 20px #ff4500,
-                0 0 40px #ff0000,
-                0 0 80px #ff6600;
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background:
+    radial-gradient(circle at center, #142c50 0%, #080d1b 70%);
+}
 
-            animation: glow 2s infinite alternate;
-        }
+.hero h1 {
+    font-size: 65px;
+    color: #00e5ff;
+    text-shadow: 0 0 25px #00e5ff;
+    margin-bottom: 20px;
+}
 
-        @keyframes glow {
-            from {
-                text-shadow: 0 0 10px orange,
-                             0 0 30px red;
-            }
-            to {
-                text-shadow: 0 0 20px yellow,
-                             0 0 50px orange,
-                             0 0 90px red;
-            }
-        }
+.hero h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
 
-        h2 {
-            color: #ffd700;
-            margin-top: 25px;
-            letter-spacing: 8px;
-            font-size: 20px;
-            text-shadow: 0 0 15px orange;
-        }
+.hero p {
+    color: #b8c9e8;
+    font-size: 19px;
+    max-width: 700px;
+    line-height: 1.7;
+}
 
-        .sparks {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background-image:
-                radial-gradient(circle, #ffcc00 2px, transparent 3px),
-                radial-gradient(circle, #ff4500 2px, transparent 3px);
-            background-size: 80px 100px, 130px 150px;
-            animation: sparks 5s linear infinite;
-        }
+.logos {
+    display: flex;
+    gap: 35px;
+    margin-top: 45px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
 
-        @keyframes sparks {
-            from {
-                background-position: 0 100vh, 50px 100vh;
-            }
-            to {
-                background-position: 100px -100px, 150px -100px;
-            }
-        }
-    </style>
+.tech-card {
+    width: 230px;
+    padding: 30px 20px;
+    background: #111e35;
+    border: 1px solid #00cfff;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #007bff40;
+    transition: 0.3s;
+}
+
+.tech-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px #00e5ff;
+}
+
+.tech-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.tech-card h3 {
+    color: #00e5ff;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.tech-card p {
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 14px 35px;
+    background: #00cfff;
+    color: #06101e;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+}
+
+.btn:hover {
+    background: white;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #101a30;
+    color: #91a8c9;
+}
+</style>
 </head>
 
 <body>
 
-    <div class="fire"></div>
-    <div class="sparks"></div>
+<header>
+    <div class="logo">MINDCIRCUIT</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#technology">Technology</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
 
-    <div class="container">
-        <h1>Vanneldas<br>Akhilendra</h1>
-        <h2>🔥 THE POWER OF FIRE 🔥</h2>
+<section class="hero" id="about">
+
+    <h1>MINDCIRCUIT</h1>
+
+    <h2>DevOps + AIOps Innovation</h2>
+
+    <p>
+        Empowering the future with intelligent automation,
+        continuous integration, cloud infrastructure,
+        AI-powered monitoring and smart operations.
+    </p>
+
+    <div class="logos" id="technology">
+
+        <div class="tech-card">
+            <div class="tech-icon">♾️</div>
+            <h3>DevOps</h3>
+            <p>
+                CI/CD | Docker | Kubernetes |
+                Jenkins | Cloud Automation
+            </p>
+        </div>
+
+        <div class="tech-card">
+            <div class="tech-icon">🤖</div>
+            <h3>AIOps</h3>
+            <p>
+                Artificial Intelligence |
+                Machine Learning |
+                Intelligent Monitoring
+            </p>
+        </div>
+
+        <div class="tech-card">
+            <div class="tech-icon">☁️</div>
+            <h3>CloudOps</h3>
+            <p>
+                AWS | Azure | Infrastructure |
+                Cloud Management
+            </p>
+        </div>
+
     </div>
+
+    <a href="#technology" class="btn">Explore Technology</a>
+
+</section>
+
+<footer>
+    © 2026 Mindcircuit | DevOps + AIOps | All Rights Reserved
+</footer>
 
 </body>
 </html>
