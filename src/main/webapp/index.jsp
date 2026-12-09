@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akhilendra DevOps</title>
+    <title>DevOps</title>
 
     <style>
         body {
@@ -90,7 +90,7 @@
 </div>
 
 <footer>
-    <p>© 2026 Akhilendra DevOps</p>
+    <p>© 2026 DevOps</p>
     <p>Powered by Apache Tomcat</p>
 </footer>
 
