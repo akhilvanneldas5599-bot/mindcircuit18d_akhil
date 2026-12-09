@@ -2,127 +2,152 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saive Rakshitha</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS DEVOPS</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    height: 100vh;
-    overflow: hidden;
-    background: linear-gradient(
-        180deg,
-        #020617,
-        #102a43,
-        #1e3a5f
-    );
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: Arial, sans-serif;
-}
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                135deg, #080808, #381000, #a32900, #080808
+            );
+            background-size: 400% 400%;
+            animation: fireBackground 8s ease infinite;
+        }
 
-/* Rain background */
-.rain {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-}
+        @keyframes fireBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
-.drop {
-    position: absolute;
-    top: -20px;
-    width: 2px;
-    height: 20px;
-    background: linear-gradient(
-        transparent,
-        #9be7ff
-    );
-    animation: rainfall linear infinite;
-}
+        .container {
+            text-align: center;
+            padding: 50px;
+            border: 2px solid #ff6a00;
+            border-radius: 25px;
+            background: rgba(0, 0, 0, 0.65);
+            box-shadow: 0 0 30px #ff4500,
+                        0 0 70px #ff6a00;
+            animation: glow 2s infinite alternate;
+            z-index: 2;
+        }
 
-@keyframes rainfall {
-    to {
-        transform: translateY(110vh);
-    }
-}
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px #ff4500;
+            }
+            to {
+                box-shadow: 0 0 60px #ff8c00;
+            }
+        }
 
-/* Glowing content */
-.content {
-    position: relative;
-    text-align: center;
-    z-index: 2;
-    padding: 40px;
-    border: 2px solid rgba(135, 206, 250, 0.5);
-    border-radius: 25px;
-    background: rgba(0, 15, 35, 0.45);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 0 35px #00bfff;
-}
+        h1 {
+            font-size: 65px;
+            color: #ffffff;
+            text-shadow: 0 0 15px #ff4500,
+                         0 0 30px #ff8c00;
+            letter-spacing: 8px;
+        }
 
-h1 {
-    font-size: clamp(35px, 7vw, 75px);
-    color: #ffffff;
-    text-shadow:
-        0 0 10px #00bfff,
-        0 0 25px #00bfff,
-        0 0 50px #0077ff;
-    animation: glow 2s infinite alternate;
-}
+        h2 {
+            margin-top: 20px;
+            font-size: 30px;
+            color: #ffae00;
+        }
 
-p {
-    margin-top: 20px;
-    font-size: 20px;
-    color: #bdefff;
-    letter-spacing: 3px;
-}
+        p {
+            color: white;
+            font-size: 18px;
+            margin-top: 25px;
+            letter-spacing: 2px;
+        }
 
-@keyframes glow {
-    from {
-        text-shadow: 0 0 10px #00bfff;
-    }
-    to {
-        text-shadow:
-            0 0 25px #00bfff,
-            0 0 50px #008cff;
-    }
-}
-</style>
+        .skills {
+            margin-top: 30px;
+            color: #ffcc80;
+            font-size: 18px;
+            line-height: 2;
+        }
+
+        .fire {
+            position: absolute;
+            bottom: -20px;
+            width: 12px;
+            height: 100px;
+            background: linear-gradient(
+                transparent, #ff4500, #ffae00
+            );
+            border-radius: 50%;
+            filter: blur(8px);
+            animation: flames 3s infinite ease-in;
+        }
+
+        @keyframes flames {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(2);
+                opacity: 0;
+            }
+        }
+
+        @media(max-width: 600px) {
+            h1 { font-size: 38px; }
+            h2 { font-size: 22px; }
+            .container { padding: 25px; }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="rain" id="rain"></div>
+    <div class="container">
+        <h1>AWS DEVOPS</h1>
 
-<div class="content">
-    <h1>Saive Rakshitha</h1>
-    <p>✨ A Beautiful Rainy World ✨</p>
-</div>
+        <h2>POWERING THE CLOUD</h2>
 
-<script>
-const rain = document.getElementById("rain");
+        <p>BUILD • DEPLOY • AUTOMATE • SCALE</p>
 
-for (let i = 0; i < 150; i++) {
-    const drop = document.createElement("div");
-    drop.className = "drop";
+        <div class="skills">
+            AWS | JENKINS | DOCKER | KUBERNETES
+            <br>
+            TERRAFORM | GIT | LINUX | CI/CD
+        </div>
+    </div>
 
-    drop.style.left = Math.random() * 100 + "%";
-    drop.style.animationDuration =
-        (0.5 + Math.random() * 1.5) + "s";
+    <script>
+        function createFire() {
+            const fire = document.createElement("div");
+            fire.className = "fire";
 
-    drop.style.animationDelay =
-        Math.random() * 3 + "s";
+            fire.style.left = Math.random() * 100 + "vw";
+            fire.style.animationDuration =
+                (2 + Math.random() * 3) + "s";
 
-    rain.appendChild(drop);
-}
-</script>
+            document.body.appendChild(fire);
+
+            setTimeout(() => {
+                fire.remove();
+            }, 5000);
+        }
+
+        setInterval(createFire, 150);
+    </script>
 
 </body>
 </html>
