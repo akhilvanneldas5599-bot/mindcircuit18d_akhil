@@ -15,12 +15,12 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #050816, #101d3a, #160c35);
+            background: linear-gradient(135deg, #050816, #101d3b, #160b30);
             color: white;
             min-height: 100vh;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
             text-align: center;
         }
 
@@ -28,70 +28,83 @@
             width: 90%;
             max-width: 1000px;
             padding: 60px 20px;
+            border: 1px solid #00e5ff;
+            border-radius: 20px;
+            box-shadow: 0 0 30px #00e5ff55;
+            background: rgba(10, 20, 45, 0.85);
         }
 
         h1 {
-            font-size: 65px;
-            color: #00eaff;
-            text-shadow: 0 0 20px #00eaff;
+            font-size: 55px;
+            color: #00e5ff;
+            text-shadow: 0 0 20px #00e5ff;
             margin-bottom: 15px;
         }
 
         .subtitle {
-            font-size: 28px;
+            font-size: 24px;
             color: #ffffff;
-            margin-bottom: 45px;
-            letter-spacing: 3px;
+            margin-bottom: 40px;
         }
 
-        .logos {
+        .logo-container {
             display: flex;
             justify-content: center;
             gap: 35px;
             flex-wrap: wrap;
+            margin: 40px 0;
         }
 
-        .logo-card {
+        .logo {
             width: 260px;
-            padding: 35px 20px;
-            border: 2px solid #00eaff;
-            border-radius: 20px;
-            background: rgba(255,255,255,0.06);
-            box-shadow: 0 0 20px rgba(0,234,255,0.3);
+            padding: 30px 15px;
+            border: 2px solid #00e5ff;
+            border-radius: 15px;
+            background: #111c35;
+            box-shadow: 0 0 20px #00e5ff55;
             transition: 0.3s;
         }
 
-        .logo-card:hover {
+        .logo:hover {
             transform: translateY(-10px);
-            box-shadow: 0 0 35px #00eaff;
+            box-shadow: 0 0 35px #00e5ff;
         }
 
         .logo-icon {
-            font-size: 65px;
-            margin-bottom: 20px;
+            font-size: 55px;
+            margin-bottom: 15px;
         }
 
-        .logo-card h2 {
-            color: #00eaff;
-            font-size: 28px;
+        .logo h2 {
+            font-size: 27px;
+            color: #00e5ff;
         }
 
-        .logo-card p {
-            margin-top: 12px;
+        .logo p {
+            margin-top: 10px;
             color: #cccccc;
-            font-size: 15px;
+        }
+
+        .description {
+            font-size: 18px;
+            line-height: 1.7;
+            margin: 30px auto;
+            max-width: 750px;
         }
 
         .footer {
-            margin-top: 55px;
-            color: #00eaff;
-            font-size: 16px;
+            margin-top: 40px;
+            color: #00e5ff;
             letter-spacing: 2px;
         }
 
-        .glow {
-            color: #ff00cc;
-            text-shadow: 0 0 15px #ff00cc;
+        @media(max-width: 600px) {
+            h1 {
+                font-size: 38px;
+            }
+            .subtitle {
+                font-size: 19px;
+            }
         }
     </style>
 </head>
@@ -102,28 +115,37 @@
 
         <h1>Mindcircuit</h1>
 
-        <div class="subtitle">
-            <span class="glow">DevOps</span> + AiOps
-        </div>
+        <p class="subtitle">
+            Innovation Through DevOps + AiOps
+        </p>
 
-        <div class="logos">
+        <div class="logo-container">
 
-            <div class="logo-card">
-                <div class="logo-icon">⚙️</div>
+            <div class="logo">
+                <div class="logo-icon">♾️</div>
                 <h2>DevOps</h2>
-                <p>Development + Operations</p>
+                <p>Development & Operations</p>
             </div>
 
-            <div class="logo-card">
+            <div class="logo">
                 <div class="logo-icon">🤖</div>
                 <h2>AiOps</h2>
-                <p>Artificial Intelligence + Operations</p>
+                <p>Artificial Intelligence for IT Operations</p>
             </div>
 
         </div>
 
+        <p class="description">
+            Welcome to Mindcircuit!
+            <br><br>
+            Empowering businesses with modern DevOps
+            automation, Artificial Intelligence, continuous
+            integration, continuous delivery, and intelligent
+            IT operations.
+        </p>
+
         <div class="footer">
-            POWERING THE FUTURE WITH TECHNOLOGY
+            MINDCIRCUIT | DEVOPS + AIOPS
         </div>
 
     </div>
