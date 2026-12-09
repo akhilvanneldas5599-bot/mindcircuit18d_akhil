@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Disney+ Hotstar - Home</title>
+<title>Hotstar - Movies & Shows</title>
 
 <style>
 * {
@@ -14,295 +14,185 @@
 }
 
 body {
-    background: #080d19;
+    background: #071426;
     color: white;
     font-family: Arial, sans-serif;
 }
 
-/* Navigation */
-.navbar {
+nav {
+    background: #080f1d;
+    padding: 20px 40px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 20px 5%;
-    background: #080d19;
+    align-items: center;
 }
 
 .logo {
-    font-size: 27px;
+    color: #00aaff;
+    font-size: 28px;
     font-weight: bold;
-    color: #00aaff;
 }
 
-.nav-links a {
-    color: #ddd;
-    text-decoration: none;
-    margin: 0 15px;
-    font-size: 15px;
-}
-
-.nav-links a:hover {
-    color: #00aaff;
-}
-
-.login {
-    background: #0878d1;
+nav a {
     color: white;
-    border: none;
-    padding: 10px 22px;
-    border-radius: 5px;
-    cursor: pointer;
+    text-decoration: none;
+    margin: 12px;
 }
 
-/* Hero banner */
-.hero {
-    height: 420px;
-    margin: 10px 4%;
-    border-radius: 12px;
-    background:
-    linear-gradient(90deg, #080d19 5%, transparent 100%),
-    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600")
+nav a:hover {
+    color: #00aaff;
+}
+
+.banner {
+    height: 350px;
+    padding: 80px 50px;
+    background: linear-gradient(
+        90deg, #071426 15%, transparent
+    ), url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400')
     center/cover;
-    display: flex;
-    align-items: center;
-    padding: 50px;
 }
 
-.hero-content {
-    max-width: 450px;
-}
-
-.hero h1 {
-    font-size: 45px;
+.banner h1 {
+    font-size: 42px;
     margin-bottom: 15px;
 }
 
-.hero p {
-    color: #ddd;
-    line-height: 1.6;
+.banner p {
+    font-size: 18px;
     margin-bottom: 20px;
 }
 
-.watch-btn {
-    background: #0878d1;
-    padding: 13px 28px;
-    border: none;
+button {
+    background: #007bff;
     color: white;
+    border: none;
+    padding: 12px 25px;
     border-radius: 5px;
-    font-size: 16px;
     cursor: pointer;
 }
 
-/* Movie section */
-.section {
-    padding: 30px 5%;
-}
-
-.section h2 {
-    margin-bottom: 20px;
-    font-size: 23px;
+h2 {
+    margin: 30px 25px 15px;
 }
 
 .movies {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 18px;
+    display: flex;
+    gap: 20px;
+    padding: 15px 25px;
+    overflow-x: auto;
 }
 
-.movie-card {
-    cursor: pointer;
+.movie {
+    min-width: 180px;
     transition: transform 0.3s;
 }
 
-.movie-card:hover {
-    transform: scale(1.05);
+.movie:hover {
+    transform: scale(1.07);
 }
 
-.movie-card img {
-    width: 100%;
-    height: 230px;
+.movie img {
+    width: 180px;
+    height: 250px;
     object-fit: cover;
-    border-radius: 9px;
+    border-radius: 10px;
 }
 
-.movie-card h3 {
-    font-size: 15px;
+.movie h3 {
+    font-size: 16px;
     margin-top: 10px;
-}
-
-.movie-card p {
-    color: #aaa;
-    font-size: 12px;
-    margin-top: 5px;
 }
 
 footer {
     text-align: center;
-    padding: 25px;
-    color: #888;
-    background: #050914;
-    margin-top: 30px;
-}
-
-@media(max-width: 768px) {
-    .navbar {
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .nav-links {
-        width: 100%;
-    }
-
-    .nav-links a {
-        margin: 0 8px;
-    }
-
-    .hero {
-        height: 350px;
-        padding: 25px;
-    }
-
-    .hero h1 {
-        font-size: 30px;
-    }
-
-    .movies {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    padding: 30px;
+    background: #080f1d;
+    margin-top: 40px;
+    color: #aaa;
 }
 </style>
 </head>
 
 <body>
 
-<!-- Navigation -->
-<nav class="navbar">
-    <div class="logo">Disney+ Hotstar</div>
-
-    <div class="nav-links">
+<nav>
+    <div class="logo">HOTSTAR</div>
+    <div>
         <a href="#">Home</a>
-        <a href="#tv">TV</a>
         <a href="#movies">Movies</a>
-        <a href="#sports">Sports</a>
+        <a href="#shows">TV Shows</a>
+        <a href="#">Sports</a>
+        <a href="#">Premium</a>
     </div>
-
-    <button class="login">Login</button>
 </nav>
 
-<!-- Featured Banner -->
-<section class="hero">
-    <div class="hero-content">
-        <h1>Entertainment Unlimited</h1>
-        <p>
-            Watch blockbuster movies, exciting TV shows,
-            exclusive series and live entertainment.
-            Your favourite entertainment starts here!
-        </p>
-        <button class="watch-btn"
-        onclick="alert('Welcome to the demo streaming page!')">
-            ▶ Watch Now
-        </button>
-    </div>
+<section class="banner">
+    <h1>Welcome to Hotstar</h1>
+    <p>Watch your favourite movies and TV shows anytime.</p>
+    <button onclick="alert('Welcome to Hotstar!')">
+        Watch Now
+    </button>
 </section>
 
-<!-- Trending Movies -->
-<section class="section" id="movies">
-    <h2>🔥 Trending Movies</h2>
+<h2 id="movies">Trending Movies</h2>
 
-    <div class="movies">
+<div class="movies">
 
-        <div class="movie-card">
-            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500">
-            <h3>Movie One</h3>
-            <p>Action | Adventure</p>
-        </div>
-
-        <div class="movie-card">
-            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500">
-            <h3>Movie Two</h3>
-            <p>Fantasy | Drama</p>
-        </div>
-
-        <div class="movie-card">
-            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500">
-            <h3>Movie Three</h3>
-            <p>Adventure | Thriller</p>
-        </div>
-
-        <div class="movie-card">
-            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500">
-            <h3>Movie Four</h3>
-            <p>Drama | Mystery</p>
-        </div>
-
-        <div class="movie-card">
-            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500">
-            <h3>Movie Five</h3>
-            <p>Action | Thriller</p>
-        </div>
-
+    <div class="movie">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400">
+        <h3>Adventure World</h3>
     </div>
-</section>
 
-<!-- Popular Shows -->
-<section class="section" id="tv">
-    <h2>⭐ Popular Shows</h2>
-
-    <div class="movies">
-
-        <div class="movie-card">
-            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500">
-            <h3>Web Series One</h3>
-            <p>Drama | Series</p>
-        </div>
-
-        <div class="movie-card">
-            <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=500">
-            <h3>Web Series Two</h3>
-            <p>Entertainment</p>
-        </div>
-
-        <div class="movie-card">
-            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=500">
-            <h3>Music Specials</h3>
-            <p>Music | Concert</p>
-        </div>
-
-        <div class="movie-card">
-            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=500">
-            <h3>Live Events</h3>
-            <p>Entertainment</p>
-        </div>
-
-        <div class="movie-card">
-            <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=500">
-            <h3>Special Events</h3>
-            <p>Live Shows</p>
-        </div>
-
+    <div class="movie">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400">
+        <h3>Dark Mystery</h3>
     </div>
-</section>
 
-<!-- Sports -->
-<section class="section" id="sports">
-    <h2>🏏 Sports & Entertainment</h2>
-    <div class="movies">
-        <div class="movie-card">
-            <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=500">
-            <h3>Cricket Highlights</h3>
-            <p>Sports | Cricket</p>
-        </div>
-        <div class="movie-card">
-            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500">
-            <h3>Sports Action</h3>
-            <p>Sports | Highlights</p>
-        </div>
+    <div class="movie">
+        <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=400">
+        <h3>Space Journey</h3>
     </div>
-</section>
+
+    <div class="movie">
+        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400">
+        <h3>Action Hero</h3>
+    </div>
+
+    <div class="movie">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400">
+        <h3>Movie Night</h3>
+    </div>
+
+</div>
+
+<h2 id="shows">Popular TV Shows</h2>
+
+<div class="movies">
+
+    <div class="movie">
+        <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=400">
+        <h3>Drama Series</h3>
+    </div>
+
+    <div class="movie">
+        <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=400">
+        <h3>Nature World</h3>
+    </div>
+
+    <div class="movie">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400">
+        <h3>Ocean Life</h3>
+    </div>
+
+    <div class="movie">
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=400">
+        <h3>Travel Stories</h3>
+    </div>
+
+</div>
 
 <footer>
-    <p>© 2026 Hotstar Demo Website | Created for HTML & CSS Practice</p>
+    <p>© 2026 Hotstar Sample Website | HTML & CSS Project</p>
 </footer>
 
 </body>
