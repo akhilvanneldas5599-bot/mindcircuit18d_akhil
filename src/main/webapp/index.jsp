@@ -1,11 +1,12 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DevOps | Akhilendra</title>
+<title>Akhilendra DevOps</title>
 
 <style>
 * {
@@ -16,109 +17,136 @@
 
 body {
     font-family: Arial, sans-serif;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #020617, #102b50, #07111f);
+    background: #071426;
     color: white;
+}
+
+header {
+    padding: 25px 8%;
+    background: #10243b;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    overflow: hidden;
 }
 
-.container {
-    position: relative;
-    width: 90%;
-    max-width: 1000px;
-    padding: 70px 30px;
+header h2 {
+    color: #38bdf8;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
     text-align: center;
-    border: 1px solid #00d9ff;
-    border-radius: 25px;
-    background: rgba(5, 20, 45, 0.75);
-    box-shadow: 0 0 40px rgba(0, 217, 255, 0.3);
-    overflow: hidden;
+    padding: 65px 20px;
 }
 
-h1 {
-    font-size: 65px;
-    color: #00e5ff;
-    letter-spacing: 8px;
-    text-shadow: 0 0 20px #00d9ff;
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
 }
 
-h2 {
-    margin-top: 20px;
-    font-size: 35px;
-    color: #ffffff;
-    letter-spacing: 5px;
+.hero h2 {
+    color: #38bdf8;
+    margin-bottom: 20px;
 }
 
-p {
-    margin-top: 25px;
-    font-size: 18px;
-    color: #b8d9f5;
+.hero img {
+    width: 85%;
+    max-width: 650px;
+    border-radius: 15px;
+    margin: 25px auto;
 }
 
-.hand {
-    font-size: 100px;
-    margin: 25px 0;
-    filter: drop-shadow(0 0 20px #00d9ff);
+.hero p {
+    color: #bdcddd;
+    line-height: 1.8;
 }
 
-.skills {
-    margin-top: 35px;
+.technologies {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.tech-container {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 15px;
+    gap: 20px;
+    margin-top: 25px;
 }
 
-.skills span {
-    padding: 12px 22px;
-    border: 1px solid #00d9ff;
-    border-radius: 25px;
-    color: #00e5ff;
-    background: rgba(0, 217, 255, 0.1);
+.tech {
+    background: #142b45;
+    border: 1px solid #38bdf8;
+    padding: 25px;
+    width: 140px;
+    border-radius: 12px;
+    font-size: 18px;
 }
 
 footer {
-    margin-top: 45px;
-    color: #8ba9c5;
-    font-size: 14px;
+    text-align: center;
+    padding: 25px;
+    background: #10243b;
+    color: #38bdf8;
 }
-
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+    <h2>AKHILENDRA DEVOPS</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#technologies">Technologies</a>
+    </nav>
+</header>
 
-    <div class="hand">🤝</div>
+<section class="hero" id="home">
 
-    <h1>DEVOPS</h1>
+    <h1>Welcome to Akhilendra DevOps</h1>
 
-    <h2>AKHILENDRA</h2>
+    <h2>Automate. Integrate. Deploy.</h2>
+
+    <img
+      src="devops-hands.png"
+      alt="Hands holding DevOps logo"
+    >
 
     <p>
-        Automating Innovation | Building the Future
+      Building the Future with DevOps Technologies.
+      <br>
+      Learn, Automate and Deploy with modern DevOps tools.
     </p>
 
-    <div class="skills">
-        <span>Linux</span>
-        <span>Docker</span>
-        <span>Kubernetes</span>
-        <span>Jenkins</span>
-        <span>AWS</span>
-        <span>Git</span>
-        <span>CI/CD</span>
-        <span>Terraform</span>
+</section>
+
+<section class="technologies" id="technologies">
+
+    <h1>DevOps Technologies</h1>
+
+    <div class="tech-container">
+        <div class="tech">Git</div>
+        <div class="tech">Jenkins</div>
+        <div class="tech">Docker</div>
+        <div class="tech">Kubernetes</div>
+        <div class="tech">AWS</div>
+        <div class="tech">Maven</div>
     </div>
 
-    <footer>
-        Designed with Passion | DevOps Engineer
-    </footer>
+</section>
 
-</div>
+<footer>
+    <h3>AKHILENDRA DEVOPS</h3>
+    <p>Continuous Integration | Continuous Delivery</p>
+    <p>© 2026 Akhilendra DevOps</p>
+</footer>
 
 </body>
 </html>
+
