@@ -2,288 +2,223 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Firey Nexus Repository</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Repository</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #160d0b;
-    color: white;
-}
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: #fff;
+            background:
+                radial-gradient(circle at top, #7c1d12, transparent 45%),
+                linear-gradient(135deg, #160707, #310b08, #100505);
+        }
 
-header {
-    background: linear-gradient(90deg, #8b0000, #ff4500, #ff8c00);
-    padding: 25px;
-    text-align: center;
-    box-shadow: 0 4px 20px #ff4500;
-}
+        header {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ff572255;
+            background: #170706cc;
+        }
 
-header h1 {
-    font-size: 32px;
-}
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff7043;
+            text-shadow: 0 0 15px #ff3d00;
+        }
 
-header p {
-    margin-top: 8px;
-    color: #ffe4c4;
-}
+        .status {
+            color: #7CFC98;
+            font-size: 14px;
+        }
 
-nav {
-    background: #29120e;
-    padding: 15px;
-    text-align: center;
-}
+        .hero {
+            text-align: center;
+            padding: 90px 20px 55px;
+        }
 
-nav a {
-    color: #ffb347;
-    text-decoration: none;
-    margin: 15px;
-    font-weight: bold;
-}
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 65px);
+            color: #fff;
+            text-shadow: 0 0 15px #ff5722,
+                         0 0 35px #ff3d00;
+            margin-bottom: 20px;
+        }
 
-.container {
-    padding: 30px;
-}
+        .hero p {
+            font-size: 18px;
+            color: #ffc7ad;
+        }
 
-.status {
-    background: #1d3525;
-    border-left: 5px solid #32cd32;
-    padding: 18px;
-    border-radius: 8px;
-    margin-bottom: 25px;
-}
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: auto;
+        }
 
-.status span {
-    color: #7fff00;
-    font-weight: bold;
-}
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin: 35px 0;
+        }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
+        .card {
+            background: linear-gradient(145deg, #40140e, #210b09);
+            border: 1px solid #ff572277;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 20px #ff3d0022;
+            transition: 0.3s ease;
+        }
 
-.card {
-    background: linear-gradient(145deg, #3b1710, #702000);
-    border: 1px solid #ff5722;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 5px 15px #000;
-    transition: 0.3s;
-}
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px #ff572288;
+        }
 
-.card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 5px 25px #ff4500;
-}
+        .card h2 {
+            font-size: 36px;
+            color: #ff7043;
+            margin-bottom: 12px;
+        }
 
-.card h2 {
-    color: #ffae42;
-    margin-bottom: 15px;
-}
+        .card p {
+            color: #ffd4c2;
+        }
 
-.card p {
-    margin: 10px 0;
-    color: #ffe4c4;
-}
+        .repository {
+            margin: 45px 0;
+            padding: 30px;
+            background: #260b09;
+            border: 1px solid #ff572255;
+            border-radius: 15px;
+        }
 
-button {
-    background: linear-gradient(90deg, #ff4500, #ff8c00);
-    border: none;
-    padding: 10px 18px;
-    color: white;
-    border-radius: 5px;
-    margin-top: 15px;
-    cursor: pointer;
-    font-weight: bold;
-}
+        .repository h2 {
+            color: #ff7043;
+            margin-bottom: 20px;
+        }
 
-button:hover {
-    background: #ffb347;
-    color: #222;
-}
+        .repository ul {
+            list-style: none;
+        }
 
-h2.section-title {
-    margin: 30px 0 20px;
-    color: #ff8c00;
-}
+        .repository li {
+            padding: 16px;
+            margin: 10px 0;
+            background: #40140e;
+            border-radius: 8px;
+            border-left: 4px solid #ff5722;
+        }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: #29120e;
-}
+        .repository li:hover {
+            background: #581a10;
+        }
 
-th, td {
-    padding: 14px;
-    text-align: left;
-    border-bottom: 1px solid #71351f;
-}
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 30px;
+            background: linear-gradient(90deg, #ff3d00, #ff9800);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 0 20px #ff572277;
+            transition: 0.3s;
+        }
 
-th {
-    color: #ffae42;
-}
+        .btn:hover {
+            box-shadow: 0 0 30px #ff9800;
+            transform: scale(1.05);
+        }
 
-footer {
-    margin-top: 40px;
-    padding: 20px;
-    background: #29120e;
-    text-align: center;
-    color: #ffb347;
-}
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #c58c7c;
+            border-top: 1px solid #ff572233;
+            margin-top: 50px;
+        }
 
-@media(max-width:600px) {
-    nav a {
-        display: inline-block;
-        margin: 8px;
-    }
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
 
-    .container {
-        padding: 15px;
-    }
-}
-</style>
+            .container {
+                width: 92%;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <h1>🔥 FIERY NEXUS 🔥</h1>
-    <p>Sonatype Nexus Repository Manager Dashboard</p>
-</header>
+    <header>
+        <div class="logo">🔥 NEXUS</div>
+        <div class="status">● Repository Dashboard</div>
+    </header>
 
-<nav>
-    <a href="#">Dashboard</a>
-    <a href="#repositories">Repositories</a>
-    <a href="#components">Components</a>
-    <a href="#system">System</a>
-</nav>
+    <section class="hero">
+        <h1>Nexus Repository</h1>
+        <p>Manage your artifacts. Build. Store. Deploy.</p>
+        <a href="http://localhost:8081" class="btn">
+            Open Nexus Repository
+        </a>
+    </section>
 
-<div class="container">
+    <main class="container">
 
-    <div class="status">
-        🔥 Nexus Server Status:
-        <span>● ONLINE</span>
-        <p>Repository Manager Dashboard - Demo Status</p>
-    </div>
+        <div class="cards">
 
-    <h2 class="section-title">Repository Overview</h2>
+            <div class="card">
+                <h2>01</h2>
+                <p>Repositories</p>
+            </div>
 
-    <div class="cards" id="repositories">
+            <div class="card">
+                <h2>02</h2>
+                <p>Components</p>
+            </div>
 
-        <div class="card">
-            <h2>📦 Maven Central</h2>
-            <p>Type: Proxy</p>
-            <p>Format: Maven2</p>
-            <p>Status: Active</p>
-            <button onclick="showInfo('Maven Central')">
-                View Repository
-            </button>
+            <div class="card">
+                <h2>03</h2>
+                <p>Artifacts</p>
+            </div>
+
         </div>
 
-        <div class="card">
-            <h2>🏗 Maven Releases</h2>
-            <p>Type: Hosted</p>
-            <p>Format: Maven2</p>
-            <p>Status: Active</p>
-            <button onclick="showInfo('Maven Releases')">
-                View Repository
-            </button>
-        </div>
+        <section class="repository">
+            <h2>Repository Management</h2>
 
-        <div class="card">
-            <h2>🧪 Maven Snapshots</h2>
-            <p>Type: Hosted</p>
-            <p>Format: Maven2</p>
-            <p>Status: Active</p>
-            <button onclick="showInfo('Maven Snapshots')">
-                View Repository
-            </button>
-        </div>
+            <ul>
+                <li>🔥 Maven Central</li>
+                <li>🔥 Docker Repository</li>
+                <li>🔥 npm Repository</li>
+                <li>🔥 Raw Repository</li>
+            </ul>
+        </section>
 
-        <div class="card">
-            <h2>🐳 Docker Registry</h2>
-            <p>Type: Hosted</p>
-            <p>Format: Docker</p>
-            <p>Status: Active</p>
-            <button onclick="showInfo('Docker Registry')">
-                View Repository
-            </button>
-        </div>
+    </main>
 
-    </div>
-
-    <h2 class="section-title" id="components">
-        Repository Details
-    </h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Repository</th>
-                <th>Format</th>
-                <th>Type</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <tr>
-                <td>maven-central</td>
-                <td>Maven</td>
-                <td>Proxy</td>
-                <td>🟢 Online</td>
-            </tr>
-            <tr>
-                <td>maven-releases</td>
-                <td>Maven</td>
-                <td>Hosted</td>
-                <td>🟢 Online</td>
-            </tr>
-            <tr>
-                <td>maven-snapshots</td>
-                <td>Maven</td>
-                <td>Hosted</td>
-                <td>🟢 Online</td>
-            </tr>
-            <tr>
-                <td>docker-hosted</td>
-                <td>Docker</td>
-                <td>Hosted</td>
-                <td>🟢 Online</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h2 class="section-title" id="system">System Information</h2>
-
-    <div class="card">
-        <p>Application: Nexus Repository Manager</p>
-        <p>Server: nexus-srv</p>
-        <p>Port: 8081</p>
-        <p>Dashboard: Demo UI</p>
-    </div>
-
-</div>
-
-<footer>
-    🔥 FIERY NEXUS | Repository Management Dashboard 🔥
-    <p>Sample HTML Dashboard - Not connected to Nexus API</p>
-</footer>
-
-<script>
-function showInfo(name) {
-    alert("Selected Repository: " + name);
-}
-</script>
+    <footer>
+        Nexus Repository Management Dashboard
+    </footer>
 
 </body>
 </html>
