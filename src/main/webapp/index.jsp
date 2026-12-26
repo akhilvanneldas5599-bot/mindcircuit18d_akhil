@@ -2,223 +2,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nexus Repository</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akhilendra Nexus Repository</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-            color: #fff;
-            background:
-                radial-gradient(circle at top, #7c1d12, transparent 45%),
-                linear-gradient(135deg, #160707, #310b08, #100505);
-        }
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at bottom, #ff4500 0%, #790000 35%, #100000 85%);
+    color: white;
+}
 
-        header {
-            padding: 25px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #ff572255;
-            background: #170706cc;
-        }
+.fire {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 100, 0, 0.35),
+        rgba(255, 0, 0, 0.08),
+        transparent 70%
+    );
+    filter: blur(35px);
+    animation: fireGlow 3s infinite alternate;
+}
 
-        .logo {
-            font-size: 28px;
-            font-weight: bold;
-            color: #ff7043;
-            text-shadow: 0 0 15px #ff3d00;
-        }
+@keyframes fireGlow {
+    from {
+        transform: scale(0.85);
+        opacity: 0.6;
+    }
+    to {
+        transform: scale(1.25);
+        opacity: 1;
+    }
+}
 
-        .status {
-            color: #7CFC98;
-            font-size: 14px;
-        }
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 65px 45px;
+    width: 85%;
+    max-width: 850px;
+    background: rgba(20, 0, 0, 0.75);
+    border: 2px solid #ff4500;
+    border-radius: 25px;
+    box-shadow:
+        0 0 20px #ff4500,
+        0 0 50px rgba(255, 0, 0, 0.7),
+        inset 0 0 25px rgba(255, 80, 0, 0.15);
+    backdrop-filter: blur(10px);
+}
 
-        .hero {
-            text-align: center;
-            padding: 90px 20px 55px;
-        }
+h1 {
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: bold;
+    color: #fff;
+    text-shadow:
+        0 0 10px #ff4500,
+        0 0 25px #ff0000,
+        0 0 45px #ff6600;
+    animation: textGlow 2s infinite alternate;
+}
 
-        .hero h1 {
-            font-size: clamp(36px, 6vw, 65px);
-            color: #fff;
-            text-shadow: 0 0 15px #ff5722,
-                         0 0 35px #ff3d00;
-            margin-bottom: 20px;
-        }
+@keyframes textGlow {
+    from {
+        text-shadow: 0 0 10px #ff4500;
+    }
+    to {
+        text-shadow:
+            0 0 20px #ff4500,
+            0 0 40px #ff0000,
+            0 0 60px #ff6600;
+    }
+}
 
-        .hero p {
-            font-size: 18px;
-            color: #ffc7ad;
-        }
+.line {
+    width: 150px;
+    height: 4px;
+    background: linear-gradient(90deg, red, orange, yellow);
+    margin: 25px auto;
+    border-radius: 10px;
+    box-shadow: 0 0 15px orange;
+}
 
-        .container {
-            width: 85%;
-            max-width: 1100px;
-            margin: auto;
-        }
+p {
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: #ffb36b;
+}
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-            margin: 35px 0;
-        }
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, #ffae00 2px, transparent 3px),
+        radial-gradient(circle, #ff4500 2px, transparent 3px);
+    background-size: 90px 100px, 130px 150px;
+    animation: sparks 8s linear infinite;
+    opacity: 0.5;
+}
 
-        .card {
-            background: linear-gradient(145deg, #40140e, #210b09);
-            border: 1px solid #ff572277;
-            border-radius: 15px;
-            padding: 30px;
-            text-align: center;
-            box-shadow: 0 0 20px #ff3d0022;
-            transition: 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 0 30px #ff572288;
-        }
-
-        .card h2 {
-            font-size: 36px;
-            color: #ff7043;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #ffd4c2;
-        }
-
-        .repository {
-            margin: 45px 0;
-            padding: 30px;
-            background: #260b09;
-            border: 1px solid #ff572255;
-            border-radius: 15px;
-        }
-
-        .repository h2 {
-            color: #ff7043;
-            margin-bottom: 20px;
-        }
-
-        .repository ul {
-            list-style: none;
-        }
-
-        .repository li {
-            padding: 16px;
-            margin: 10px 0;
-            background: #40140e;
-            border-radius: 8px;
-            border-left: 4px solid #ff5722;
-        }
-
-        .repository li:hover {
-            background: #581a10;
-        }
-
-        .btn {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 14px 30px;
-            background: linear-gradient(90deg, #ff3d00, #ff9800);
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 30px;
-            box-shadow: 0 0 20px #ff572277;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            box-shadow: 0 0 30px #ff9800;
-            transform: scale(1.05);
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #c58c7c;
-            border-top: 1px solid #ff572233;
-            margin-top: 50px;
-        }
-
-        @media(max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            .container {
-                width: 92%;
-            }
-        }
-    </style>
+@keyframes sparks {
+    from {
+        background-position: 0 100vh, 50px 100vh;
+    }
+    to {
+        background-position: 0 -100px, 50px -100px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">🔥 NEXUS</div>
-        <div class="status">● Repository Dashboard</div>
-    </header>
+<div class="fire"></div>
+<div class="particles"></div>
 
-    <section class="hero">
-        <h1>Nexus Repository</h1>
-        <p>Manage your artifacts. Build. Store. Deploy.</p>
-        <a href="http://localhost:8081" class="btn">
-            Open Nexus Repository
-        </a>
-    </section>
-
-    <main class="container">
-
-        <div class="cards">
-
-            <div class="card">
-                <h2>01</h2>
-                <p>Repositories</p>
-            </div>
-
-            <div class="card">
-                <h2>02</h2>
-                <p>Components</p>
-            </div>
-
-            <div class="card">
-                <h2>03</h2>
-                <p>Artifacts</p>
-            </div>
-
-        </div>
-
-        <section class="repository">
-            <h2>Repository Management</h2>
-
-            <ul>
-                <li>🔥 Maven Central</li>
-                <li>🔥 Docker Repository</li>
-                <li>🔥 npm Repository</li>
-                <li>🔥 Raw Repository</li>
-            </ul>
-        </section>
-
-    </main>
-
-    <footer>
-        Nexus Repository Management Dashboard
-    </footer>
+<div class="container">
+    <h1>Akhilendra Nexus Repository</h1>
+    <div class="line"></div>
+    <p>Akhilendra Nexus Repository</p>
+</div>
 
 </body>
 </html>
